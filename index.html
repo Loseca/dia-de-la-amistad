@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideas de Regalo para mi Día de la Amistad 🎁</title>
+    <!-- Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Animate.css para animaciones suaves -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lucide Icons & Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-100 via-pink-50 to-amber-50 min-h-screen font-sans text-gray-800">
+
+    <!-- Header / Hero Section -->
+    <header class="text-center py-12 px-4 animate__animated animate__fadeInDown">
+        <span class="inline-block bg-purple-200 text-purple-700 font-semibold px-4 py-1 rounded-full text-sm mb-4 shadow-sm">
+            ✨ ¡Se acerca el Día de la Amistad! ✨
+        </span>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500 mb-4">
+            ¿Qué regalarme este año?
+        </h1>
+        <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+            Para mis amigos que quieren acertar con el detalle perfecto. ¡Aquí hay algunas ideas que me harían muy feliz! 💛
+        </p>
+    </header>
+
+    <!-- Ruleta / Generador de Regalo Aleatorio -->
+    <section class="max-w-md mx-auto px-4 mb-16 text-center">
+        <div class="bg-white rounded-2xl p-6 shadow-xl border border-purple-100 transition transform hover:-translate-y-1">
+            <h3 class="text-xl font-bold text-gray-700 mb-2">🎰 Indeciso/a? Prueba tu suerte</h3>
+            <p class="text-sm text-gray-500 mb-4">Presiona el botón para elegir una opción al azar:</p>
+            <div id="random-result" class="text-2xl font-bold text-purple-600 h-16 flex items-center justify-center bg-purple-50 rounded-xl mb-4 p-2 border border-dashed border-purple-300">
+                🚀 ¡Haz clic abajo!
+            </div>
+            <button onclick="pickRandomGift()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition active:scale-95">
+                ¡Sorpréndeme! 🎉
+            </button>
+        </div>
+    </section>
+
+    <!-- Sección de Regalos (Cards) -->
+    <main class="max-w-6xl mx-auto px-4 pb-20">
+        <h2 class="text-2xl font-bold text-center text-gray-700 mb-8">
+            📌 Mis Opciones Favoritas
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gift-grid">
+
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="h-48 bg-purple-500 flex items-center justify-center text-6xl text-white group-hover:scale-105 transition duration-300">
+                        ☕
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-purple-500 bg-purple-100 px-3 py-1 rounded-full">Para el día a día</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2">Un café + Salida especial</h3>
+                        <p class="text-gray-600 text-sm mt-2">
+                            Nada supera un buen rato juntos en una linda cafetería para ponerse al día con las risas.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="likeItem(this)" class="w-full border-2 border-purple-400 text-purple-600 hover:bg-purple-500 hover:text-white font-semibold py-2 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-regular font-bold fa-heart"></i> <span>¡Buena idea!</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="h-48 bg-pink-500 flex items-center justify-center text-6xl text-white group-hover:scale-105 transition duration-300">
+                        📚
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-pink-500 bg-pink-100 px-3 py-1 rounded-full">Detalle Personal</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2">Un Libro o Agenda</h3>
+                        <p class="text-gray-600 text-sm mt-2">
+                            Si tienes una buena recomendación de lectura o algo de papelería linda, siempre lo aprecio.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="likeItem(this)" class="w-full border-2 border-pink-400 text-pink-600 hover:bg-pink-500 hover:text-white font-semibold py-2 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-regular font-bold fa-heart"></i> <span>¡Buena idea!</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="h-48 bg-amber-500 flex items-center justify-center text-6xl text-white group-hover:scale-105 transition duration-300">
+                        🍕
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 bg-amber-100 px-3 py-1 rounded-full">Comida</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2">Noche de Comida y Pelis</h3>
+                        <p class="text-gray-600 text-sm mt-2">
+                            Pizzas, snacks o tu postre favorito para compartir mientras vemos una película o jugamos algo.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="likeItem(this)" class="w-full border-2 border-amber-400 text-amber-600 hover:bg-amber-500 hover:text-white font-semibold py-2 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-regular font-bold fa-heart"></i> <span>¡Buena idea!</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="h-48 bg-teal-500 flex items-center justify-center text-6xl text-white group-hover:scale-105 transition duration-300">
+                        🕯️
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-teal-600 bg-teal-100 px-3 py-1 rounded-full">Relax</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2">Velas Aromáticas o Plantas</h3>
+                        <p class="text-gray-600 text-sm mt-2">
+                            Cosas lindas para decorar el espacio, darle un aroma rico o una suculenta para cuidar.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="likeItem(this)" class="w-full border-2 border-teal-400 text-teal-600 hover:bg-teal-500 hover:text-white font-semibold py-2 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-regular font-bold fa-heart"></i> <span>¡Buena idea!</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="h-48 bg-indigo-500 flex items-center justify-center text-6xl text-white group-hover:scale-105 transition duration-300">
+                        🎨
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">Creativo</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2">Algo hecho por ti</h3>
+                        <p class="text-gray-600 text-sm mt-2">
+                            Una carta, un dibujo, unas galletas caseras o cualquier detalle hecho a mano. ¡Tienen un valor gigante!
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="likeItem(this)" class="w-full border-2 border-indigo-400 text-indigo-600 hover:bg-indigo-500 hover:text-white font-semibold py-2 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-regular font-bold fa-heart"></i> <span>¡Buena idea!</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="h-48 bg-rose-500 flex items-center justify-center text-6xl text-white group-hover:scale-105 transition duration-300">
+                        🫂
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 bg-rose-100 px-3 py-1 rounded-full">Lo esencial</span>
+                        <h3 class="text-xl font-bold text-gray-800 mt-2">¡Tu Presencia!</h3>
+                        <p class="text-gray-600 text-sm mt-2">
+                            Un abrazo, una llamada si estás lejos o reunirnos un rato es más que suficiente.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button onclick="likeItem(this)" class="w-full border-2 border-rose-400 text-rose-600 hover:bg-rose-500 hover:text-white font-semibold py-2 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-regular font-bold fa-heart"></i> <span>¡Buena idea!</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 bg-white border-t border-purple-100 text-gray-500 text-sm">
+        <p>Hecho con ❤️ para celebrar la amistad</p>
+    </footer>
+
+    <!-- Lógica Interactiva en JavaScript -->
+    <script>
+        const gifts = [
+            "☕ Un café + Salida a charlar",
+            "📚 Un buen libro o libreta linda",
+            "🍕 Una velada de pizza y pelis",
+            "🕯️ Una vela aromática o plantita",
+            "🎨 Una carta o detalle hecho a mano",
+            "🍫 Tus chocolates o snacks favoritos",
+            "🫂 ¡Un súper abrazo sincero!"
+        ];
+
+        function pickRandomGift() {
+            const display = document.getElementById('random-result');
+            let count = 0;
+            
+            // Efecto visual rápido cambiando texto
+            const interval = setInterval(() => {
+                const randomTemp = gifts[Math.floor(Math.random() * gifts.length)];
+                display.innerText = randomTemp;
+                count++;
+                
+                if (count > 12) {
+                    clearInterval(interval);
+                    const finalChoice = gifts[Math.floor(Math.random() * gifts.length)];
+                    display.innerText = finalChoice;
+                    
+                    // Lanza confeti al seleccionar
+                    confetti({
+                        particleCount: 80,
+                        spread: 60,
+                        origin: { y: 0.7 }
+                    });
+                }
+            }, 80);
+        }
+
+        function likeItem(button) {
+            const icon = button.querySelector('i');
+            const text = button.querySelector('span');
+
+            if (icon.classList.contains('fa-regular')) {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid');
+                button.classList.add('bg-purple-600', 'text-white');
+                text.innerText = "¡Me encanta!";
+                
+                // Efecto confeti leve
+                confetti({
+                    particleCount: 30,
+                    spread: 40,
+                    origin: { y: 0.8 }
+                });
+            } else {
+                icon.classList.remove('fa-solid');
+                icon.classList.add('fa-regular');
+                button.classList.remove('bg-purple-600', 'text-white');
+                text.innerText = "¡Buena idea!";
+            }
+        }
+    </script>
+</body>
+</html>
